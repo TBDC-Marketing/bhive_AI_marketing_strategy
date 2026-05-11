@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - devin/1778526134-bhive-presentation
   pull_request:
   workflow_dispatch:
 
