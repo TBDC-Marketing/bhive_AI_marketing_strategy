@@ -378,11 +378,7 @@ const sections = [...new Set(slides.map((slide) => slide.section))];
 
 function BhiveLogo() {
   return (
-    <div className="bhive-logo" aria-label="BHive">
-      {['B', 'H', 'I', 'V', 'E'].map((letter, index) => (
-        <span className={index === 1 || index === 3 ? 'filled' : ''} key={letter}>{letter}</span>
-      ))}
-    </div>
+    <img className="bhive-logo" src={`${import.meta.env.BASE_URL}bhive-logo.png`} alt="BHive" />
   );
 }
 
@@ -553,26 +549,24 @@ function Slide({ slide }) {
   );
 }
 
-function SectionRail({ active, onSelect }) {
+function SectionRail({ active, collapsed, onSelect }) {
   return (
-    <aside className="section-rail" aria-label="Presentation sections">
-      <BhiveLogo />
-      {sections.map((section) => {
-        const first = slides.findIndex((slide) => slide.section === section);
-        return (
-          <button className={slides[active].section === section ? 'active' : ''} key={section} onClick={() => onSelect(first)}>
-            <span>{slides[first].number}</span>
-            {section}
-          </button>
-        );
-      })}
+    <aside className={`section-rail ${collapsed ? 'collapsed' : ''}`} aria-label="Slide index">
+      <div className="rail-brand"><BhiveLogo /></div>
+      {slides.map((slide, index) => (
+        <button className={active === index ? 'active' : ''} key={slide.number} onClick={() => onSelect(index)}>
+          <span>{slide.number}</span>
+          <b>{slide.section}</b>
+          <small>{slide.title}</small>
+        </button>
+      ))}
     </aside>
   );
 }
 
 function App() {
   const [active, setActive] = useState(0);
-  const [railOpen, setRailOpen] = useState(true);
+  const [railCollapsed, setRailCollapsed] = useState(false);
   const progress = useMemo(() => ((active + 1) / slides.length) * 100, [active]);
   const go = (next) => setActive(Math.max(0, Math.min(slides.length - 1, next)));
 
@@ -589,11 +583,11 @@ function App() {
 
   return (
     <div className="app-shell">
-      {railOpen && <SectionRail active={active} onSelect={setActive} />}
+      <SectionRail active={active} collapsed={railCollapsed} onSelect={setActive} />
       <div className="stage">
         <Slide slide={slides[active]} />
         <footer className="controls">
-          <button onClick={() => setRailOpen(!railOpen)} aria-label="Toggle sections">{railOpen ? <X /> : <Menu />}</button>
+          <button onClick={() => setRailCollapsed(!railCollapsed)} aria-label="Toggle sections">{railCollapsed ? <Menu /> : <X />}</button>
           <button onClick={() => go(0)} aria-label="First slide"><Home /></button>
           <button onClick={() => go(active - 1)} disabled={active === 0}><ArrowLeft /> Previous</button>
           <div className="progress" aria-label="Slide progress"><span style={{ width: `${progress}%` }} /></div>

@@ -52,10 +52,10 @@ button {
   width: 100%;
   display: grid;
   grid-template-columns: 42px 1fr;
-  gap: 10px;
+  gap: 3px 10px;
   align-items: center;
   margin: 0 0 7px;
-  padding: 10px;
+  padding: 8px 10px;
   border: 1px solid #232323;
   background: #111;
   color: var(--muted);
@@ -64,8 +64,22 @@ button {
 }
 
 .section-rail button span {
+  grid-row: span 2;
   color: var(--yellow);
   font-weight: 800;
+}
+
+.section-rail button b {
+  color: var(--white);
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.section-rail button small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.15;
 }
 
 .section-rail button.active {
@@ -897,4 +911,353 @@ p {
   .hex-field {
     display: none;
   }
+}
+
+body {
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.section-rail {
+  flex: 0 0 260px;
+  transition: flex-basis 0.2s ease, width 0.2s ease;
+}
+
+.rail-brand {
+  margin-bottom: 20px;
+}
+
+.bhive-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  max-width: 100%;
+  transform: none;
+}
+
+.section-rail .bhive-logo {
+  margin-bottom: 0;
+  transform: none;
+}
+
+.section-rail.collapsed {
+  width: 74px;
+  flex-basis: 74px;
+  padding: 18px 10px;
+  overflow-x: hidden;
+}
+
+.section-rail.collapsed .rail-brand {
+  display: none;
+}
+
+.section-rail.collapsed button {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  padding: 11px 8px;
+  font-size: 0;
+}
+
+.section-rail.collapsed button span {
+  grid-row: auto;
+  font-size: 14px;
+}
+
+.section-rail.collapsed button b,
+.section-rail.collapsed button small {
+  display: none;
+}
+
+.stage {
+  height: 100vh;
+  align-items: center;
+  overflow: hidden;
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: min(calc(100% - 20px), calc((100vh - 92px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  height: auto;
+  margin: 10px auto 0;
+  padding: clamp(14px, 1.6vw, 28px) clamp(20px, 2.6vw, 44px) 38px;
+}
+
+.slide-top {
+  min-height: 44px;
+}
+
+.slide-top > div {
+  gap: 20px;
+}
+
+.slide-top .bhive-logo {
+  width: clamp(132px, 13vw, 190px);
+}
+
+.slide-top p {
+  font-size: clamp(13px, 1.15vw, 18px);
+}
+
+.slide-top p strong {
+  font-size: clamp(17px, 1.45vw, 22px);
+}
+
+.slide-top > span {
+  font-size: clamp(13px, 1.1vw, 17px);
+}
+
+.hex-field {
+  transform: scale(0.78);
+  transform-origin: top right;
+}
+
+.intro {
+  margin-top: clamp(12px, 1.6vw, 26px);
+}
+
+.intro h1,
+.title-layout h1,
+.closing-layout h1 {
+  font-size: clamp(30px, 4vw, 68px);
+}
+
+.intro p,
+.title-layout h3,
+.closing-layout h2 {
+  margin-top: 16px;
+  font-size: clamp(17px, 1.45vw, 24px);
+}
+
+.intro strong {
+  margin-top: 10px;
+  font-size: clamp(16px, 1.25vw, 20px);
+}
+
+.title-layout {
+  min-height: 0;
+  height: calc(100% - 44px);
+}
+
+.title-layout h2 {
+  font-size: clamp(34px, 4.3vw, 70px);
+}
+
+.title-layout p {
+  margin-top: 22px;
+  font-size: clamp(20px, 2vw, 30px);
+}
+
+.title-layout blockquote {
+  margin-top: 24px;
+  font-size: clamp(18px, 1.6vw, 25px);
+}
+
+.hero-mark {
+  font-size: clamp(210px, 20vw, 330px);
+}
+
+.date-chip {
+  bottom: 48px;
+}
+
+.stat-grid,
+.card-grid,
+.icon-grid,
+.capability-grid,
+.brand-grid {
+  gap: clamp(10px, 1.1vw, 16px);
+  margin-top: clamp(16px, 1.9vw, 32px);
+}
+
+.stat-grid article,
+.card-grid article,
+.icon-grid article,
+.capability-grid article,
+.brand-grid article,
+.two-columns article,
+.sector-layout article,
+.gate-flow article {
+  min-height: 0;
+  padding: clamp(16px, 1.6vw, 26px);
+}
+
+.stat-grid b {
+  font-size: clamp(31px, 3.4vw, 60px);
+}
+
+h3 {
+  margin-top: 10px;
+  font-size: clamp(18px, 1.65vw, 26px);
+}
+
+.stat-grid p,
+.card-grid p,
+.icon-grid p,
+.capability-grid p,
+.brand-grid p,
+.stack-list p,
+.two-columns p,
+.sector-layout p,
+.gate-flow p {
+  margin-top: 9px;
+  font-size: clamp(14px, 1.25vw, 20px);
+}
+
+.quote-stack {
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.quote-stack article {
+  padding: 16px 24px;
+}
+
+.quote-stack p {
+  font-size: clamp(21px, 2vw, 30px);
+}
+
+.quote-stack span,
+.card-grid span,
+.stack-list b {
+  font-size: clamp(28px, 2.8vw, 40px);
+}
+
+.slide-alignment .card-grid article {
+  min-height: 0;
+  padding: 16px 22px;
+}
+
+.slide-alignment .card-grid span {
+  font-size: clamp(34px, 3.5vw, 50px);
+}
+
+.icon-grid svg,
+.capability-grid svg,
+.sector-icon svg {
+  width: clamp(36px, 3.5vw, 52px);
+  height: clamp(36px, 3.5vw, 52px);
+}
+
+.stack-list {
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.stack-list article {
+  padding: 16px 26px;
+}
+
+.two-columns {
+  margin-top: 28px;
+}
+
+.flywheel {
+  height: clamp(310px, 34vh, 410px);
+  margin-top: 20px;
+}
+
+.flywheel-core {
+  inset: 34% 34%;
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.flywheel article {
+  min-height: 0;
+}
+
+.flywheel h3 {
+  font-size: clamp(18px, 1.5vw, 23px);
+}
+
+.flywheel p {
+  font-size: clamp(13px, 1.1vw, 18px);
+}
+
+.sector-layout {
+  margin-top: 30px;
+}
+
+.sector-icon {
+  min-height: 180px;
+}
+
+.capability-grid h3 {
+  font-size: clamp(17px, 1.35vw, 22px);
+}
+
+.capability-grid p {
+  font-size: clamp(13px, 1.1vw, 18px);
+}
+
+.team-table {
+  gap: 8px 18px;
+  margin-top: 24px;
+}
+
+.team-table div {
+  padding: 8px 12px;
+  font-size: clamp(13px, 1vw, 17px);
+}
+
+.team-table strong {
+  font-size: clamp(18px, 1.5vw, 24px);
+}
+
+.timeline {
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.timeline article {
+  min-height: 210px;
+  padding: 16px;
+}
+
+.timeline h3 {
+  font-size: clamp(17px, 1.35vw, 22px);
+}
+
+.timeline p {
+  font-size: clamp(13px, 1.05vw, 17px);
+}
+
+.gate-flow {
+  margin-top: 24px;
+}
+
+.cadence div {
+  padding: 8px 14px;
+  font-size: clamp(13px, 1.05vw, 17px);
+}
+
+.closing-note {
+  margin-top: 20px;
+  font-size: clamp(18px, 1.6vw, 25px);
+}
+
+.closing-layout {
+  min-height: 0;
+  height: 100%;
+}
+
+.closing-layout .bhive-logo {
+  width: min(380px, 36vw);
+  margin-bottom: 20px;
+}
+
+.closing-layout p {
+  margin: 18px 0;
+  font-size: clamp(18px, 1.6vw, 26px);
+}
+
+.controls {
+  flex: 0 0 72px;
+  width: 100%;
 }
